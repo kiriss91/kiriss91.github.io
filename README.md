@@ -233,11 +233,12 @@ Each category has a `label` (full name), `shortLabel` (filter button) and `descr
 ```js
 availability: {
   available: true,                  // false = grey dot, "Currently unavailable"
-  label: "Available for projects",  // text next to the dot in the header
+  label: "Available for projects",  // label used by any [data-availability] indicator
 },
 ```
 
-- When `available` is set to `false`, the header indicator and the contact section labels change automatically to "Currently unavailable".
+- When `available` is set to `false`, the availability labels in the contact sections change automatically to "Currently unavailable" (dot turns grey).
+- The top bar (logo, navigation and the **Start a project** button) stays visible while scrolling; its bottom hairline appears once you scroll.
 - `email` is used everywhere: home contact section, Work page closing block, project pages. The placeholder note disappears as soon as the email is no longer `hello@kiriss.com` (or when you set `emailIsPlaceholder: false`).
 - The copyright year in the footer updates automatically.
 

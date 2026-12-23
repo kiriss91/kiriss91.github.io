@@ -232,6 +232,34 @@
   }
 
   /* ------------------------------------------------------------------------
+     Sticky header: hairline once the page has scrolled
+     ------------------------------------------------------------------------ */
+
+  function initHeader() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
+
+    update();
+  }
+
+  /* ------------------------------------------------------------------------
      Video embeds (Vimeo / YouTube)
      ------------------------------------------------------------------------ */
 
@@ -855,6 +883,7 @@
 
   function init() {
     initSettings();
+    initHeader();
     initReveal();
 
     // From this point on, [data-reveal] elements animate in once visible.

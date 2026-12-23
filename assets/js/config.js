@@ -15,7 +15,7 @@ window.KIRISS_CONFIG = {
   email: "hello@kiriss.com",
   emailIsPlaceholder: true,
 
-  /** Header availability indicator. Set available to false when you are booked. */
+  /** Availability shown in the contact sections. Set available to false when booked. */
   availability: {
     available: true,
     label: "Available for projects",
