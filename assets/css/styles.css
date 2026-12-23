@@ -412,12 +412,102 @@ em {
   transition: opacity 0.25s ease;
 }
 
-.wordmark:hover {
+.wordmark:not(.is-enhanced):hover {
   opacity: 0.65;
 }
 
 .wordmark__ir {
   color: var(--accent);
+}
+
+/* Enhanced by main.js: brand and full name slide vertically inside fixed tiles.
+   The plain text above stays as the no-JS fallback. */
+.wordmark.is-enhanced {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: var(--wm-brand-w, 4.25em);
+  height: 1.16em;
+  white-space: nowrap;
+  transition: width 0.42s var(--ease) 0.05s;
+}
+
+.wordmark__layer {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wm-char {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 1.16em;
+  overflow: hidden;
+}
+
+.wm-char__in {
+  display: block;
+  line-height: 1.16em;
+  transition: transform 0.32s var(--ease), opacity 0.22s ease;
+  transition-delay: calc(var(--i, 0) * 16ms + 40ms);
+}
+
+.wm-gap {
+  flex: none;
+  width: 0.42em;
+}
+
+.wm-char--accent .wm-char__in {
+  color: var(--accent);
+}
+
+.wm-char--dim .wm-char__in {
+  color: var(--muted);
+}
+
+.wordmark__layer--name .wm-char__in {
+  opacity: 0;
+  transform: translateY(125%);
+  transition-duration: 0.26s, 0.16s;
+  transition-delay: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .wordmark.is-enhanced:hover,
+  .wordmark.is-enhanced:focus-visible {
+    width: var(--wm-open-w, 13.7em);
+    transition: width 0.5s var(--ease) 0.02s;
+  }
+
+  .wordmark.is-enhanced:hover .wordmark__layer--brand .wm-char__in,
+  .wordmark.is-enhanced:focus-visible .wordmark__layer--brand .wm-char__in {
+    opacity: 0;
+    transform: translateY(-125%);
+    transition-duration: 0.24s, 0.16s;
+    transition-delay: calc(var(--i, 0) * 14ms);
+  }
+
+  .wordmark.is-enhanced:hover .wordmark__layer--name .wm-char__in,
+  .wordmark.is-enhanced:focus-visible .wordmark__layer--name .wm-char__in {
+    opacity: 1;
+    transform: translateY(0);
+    transition-duration: 0.42s, 0.26s;
+    transition-delay: calc(var(--i, 0) * 15ms + 90ms);
+  }
+
+  /* The wordmark now spells the full name, so fade the footer's duplicate. */
+  .site-footer__brand:has(.wordmark.is-enhanced:hover) > span,
+  .site-footer__brand:has(.wordmark.is-enhanced:focus-visible) > span {
+    opacity: 0;
+  }
 }
 
 .site-nav {
@@ -1164,6 +1254,10 @@ em {
   color: var(--muted);
 }
 
+.site-footer__brand > span {
+  transition: opacity 0.25s ease;
+}
+
 .site-footer__brand .wordmark {
   padding: 0;
   color: var(--ink);
@@ -1848,5 +1942,9 @@ em {
   .reveal-ready [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .wordmark.is-enhanced .wm-char__in {
+    transition-delay: 0ms !important;
   }
 }
