@@ -254,12 +254,14 @@ Almost everything visual is controlled by the custom properties at the top of **
   --ink: #171613;      /* main dark text */
   --muted: #6c675f;    /* secondary grey text */
   --status: #4f7f60;   /* availability dot */
+  --accent: #a64b26;   /* the "IR" in KIRISS — Istvan Róbert */
   --container: 1320px; /* maximum content width */
   --radius: 6px;       /* image corners */
   ...
 }
 ```
 
+- **Wordmark:** `K<span class="wordmark__ir">IR</span>ISS` appears in the header and footer of every page. The `IR` (Istvan Róbert) is coloured with `--accent`; the rest stays ink. Change the colour in one place (`--accent`) or edit the HTML spans to remove the two-tone effect.
 - **Home copy:** edit `index.html`. Sections are clearly commented: Hero, Showreel, Selected work, About, Contact.
 - **Work page intro:** edit `work/index.html`.
 - **Fonts:** `Instrument Sans` and `Instrument Serif` are self-hosted in `assets/fonts/` (SIL Open Font License — licence files are included). Change the `@font-face` rules and the `--sans` / `--serif` variables to use different fonts.

@@ -36,6 +36,7 @@
   --line-soft: rgba(23, 22, 19, 0.08);
   --line-strong: rgba(23, 22, 19, 0.3);
   --status: #4f7f60;
+  --accent: #a64b26; /* the "IR" in the KIRISS wordmark — István Róbert */
 
   /* Type */
   --sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -413,6 +414,10 @@ em {
 
 .wordmark:hover {
   opacity: 0.65;
+}
+
+.wordmark__ir {
+  color: var(--accent);
 }
 
 .site-nav {
@@ -912,6 +917,19 @@ em {
 
 .about__body p:first-child {
   color: var(--ink);
+}
+
+.about__name {
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.about__name strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .about__details {
