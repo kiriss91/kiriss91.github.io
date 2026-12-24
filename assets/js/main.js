@@ -260,75 +260,69 @@
   }
 
   /* ------------------------------------------------------------------------
-     Wordmark: hover slides KIRISS into ISTVAN ROBERT KISS
+     Wordmark: on hover STVAN and OBERT slide in around the existing letters
+     K + I + R + ISS becomes K ISTVAN ROBERT ISS
      ------------------------------------------------------------------------ */
 
   var wordmarkLinks = [];
 
-  function wordmarkChar(letter, index, classes) {
-    return (
-      '<span class="wm-char' +
-      (classes ? " " + classes : "") +
-      '" style="--i:' +
-      index +
-      '"><span class="wm-char__in">' +
-      letter +
-      "</span></span>"
-    );
-  }
-
   function buildWordmark(link) {
     if (link.classList.contains("is-enhanced")) return;
 
-    var brandText = "KIRISS";
-    var brand = "";
-    for (var i = 0; i < brandText.length; i++) {
-      brand += wordmarkChar(brandText.charAt(i), i, i === 1 || i === 2 ? "wm-char--accent" : "");
+    var html = "";
+    var enterIndex = 0;
+
+    function plainLetter(letter, classes) {
+      html +=
+        '<span class="wm-char' +
+        (classes ? " " + classes : "") +
+        '"><span class="wm-char__in">' +
+        letter +
+        "</span></span>";
     }
 
-    var nameWords = [
-      { text: "ISTVAN", accent: [0] },
-      { text: "ROBERT", accent: [0] },
-      { text: "KISS", dim: true }
-    ];
-    var name = "";
-    var index = 0;
+    function enterLetter(letter) {
+      html +=
+        '<span class="wm-char wm-char--enter wm-char--accent" style="--i:' +
+        enterIndex +
+        '"><span class="wm-char__in">' +
+        letter +
+        "</span></span>";
+      enterIndex++;
+    }
 
-    nameWords.forEach(function (word, wordIndex) {
-      if (wordIndex > 0) {
-        name += '<span class="wm-gap" aria-hidden="true"></span>';
-        index += 2;
-      }
-      for (var c = 0; c < word.text.length; c++) {
-        var classes = [];
-        if (word.accent && word.accent.indexOf(c) !== -1) classes.push("wm-char--accent");
-        if (word.dim) classes.push("wm-char--dim");
-        name += wordmarkChar(word.text.charAt(c), index, classes.join(" "));
-        index++;
-      }
-    });
+    function enterGap() {
+      html +=
+        '<span class="wm-gap wm-gap--enter" style="--i:' + enterIndex + '" aria-hidden="true"></span>';
+      enterIndex++;
+    }
 
-    link.innerHTML =
-      '<span class="wordmark__layer wordmark__layer--brand" aria-hidden="true">' +
-      brand +
-      "</span>" +
-      '<span class="wordmark__layer wordmark__layer--name" aria-hidden="true">' +
-      name +
-      "</span>";
+    // K [space] I STVAN [space] R OBERT [space] I S S
+    plainLetter("K", "wm-char--shell");
+    enterGap();
+    plainLetter("I", "wm-char--accent");
+    "STVAN".split("").forEach(enterLetter);
+    enterGap();
+    plainLetter("R", "wm-char--accent");
+    "OBERT".split("").forEach(enterLetter);
+    enterGap();
+    plainLetter("I", "wm-char--shell");
+    plainLetter("S", "wm-char--shell");
+    plainLetter("S", "wm-char--shell");
+
+    link.innerHTML = html;
     link.classList.add("is-enhanced");
   }
 
   function measureWordmarks() {
     wordmarkLinks.forEach(function (link) {
-      var brand = link.querySelector(".wordmark__layer--brand");
-      var name = link.querySelector(".wordmark__layer--name");
       var fontSize = parseFloat(window.getComputedStyle(link).fontSize) || 15;
-      if (!brand || !name) return;
-
-      var brandWidth = brand.getBoundingClientRect().width / fontSize;
-      var openWidth = name.getBoundingClientRect().width / fontSize;
-      link.style.setProperty("--wm-brand-w", brandWidth.toFixed(3) + "em");
-      link.style.setProperty("--wm-open-w", openWidth.toFixed(3) + "em");
+      link.querySelectorAll(".wm-char--enter").forEach(function (tile) {
+        var inner = tile.querySelector(".wm-char__in");
+        if (!inner) return;
+        var width = inner.getBoundingClientRect().width / fontSize;
+        tile.style.setProperty("--wm-w", width.toFixed(3) + "em");
+      });
     });
   }
 

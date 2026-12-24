@@ -261,7 +261,7 @@ Almost everything visual is controlled by the custom properties at the top of **
 }
 ```
 
-- **Wordmark:** Default is `K<span class="wordmark__ir">IR</span>ISS` (header and footer, every page), with `IR` (Istvan Róbert) coloured by `--accent`. On desktop hover (or keyboard focus) the letters slide up into the full name **ISTVAN ROBERT KISS**, keeping the initials accent-coloured and fading `KISS` to grey. The animation is built by `initWordmark()` in `assets/js/main.js`; the plain `KIRISS` text in the HTML is the no-JS fallback. Change the accent colour in one place (`--accent`).
+- **Wordmark:** Default is `K<span class="wordmark__ir">IR</span>ISS` (header and footer, every page), with `IR` (Istvan Róbert) coloured by `--accent`. On desktop hover (or keyboard focus) the existing letters stay in order and `STVAN` / `OBERT` slide in around them: **K ISTVAN ROBERT ISS**. `ISTVAN ROBERT` is accent-coloured, while `K` and `ISS` (the KISS shell) fade to muted grey. The animation is built by `initWordmark()` in `assets/js/main.js`; the plain `KIRISS` text in the HTML is the no-JS fallback. Change the accent colour in one place (`--accent`).
 - **Home copy:** edit `index.html`. Sections are clearly commented: Hero, Showreel, Selected work, About, Contact.
 - **Work page intro:** edit `work/index.html`.
 - **Fonts:** `Instrument Sans` and `Instrument Serif` are self-hosted in `assets/fonts/` (SIL Open Font License — licence files are included). Change the `@font-face` rules and the `--sans` / `--serif` variables to use different fonts.

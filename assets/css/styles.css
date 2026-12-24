@@ -420,28 +420,11 @@ em {
   color: var(--accent);
 }
 
-/* Enhanced by main.js: brand and full name slide vertically inside fixed tiles.
-   The plain text above stays as the no-JS fallback. */
+/* Enhanced by main.js: K, I, R and ISS stay in place; STVAN and OBERT
+   slide in to spell K ISTVAN ROBERT ISS. Plain text above = no-JS fallback. */
 .wordmark.is-enhanced {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  width: var(--wm-brand-w, 4.25em);
   height: 1.16em;
   white-space: nowrap;
-  transition: width 0.42s var(--ease) 0.05s;
-}
-
-.wordmark__layer {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  display: flex;
-  align-items: center;
-  width: max-content;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 .wm-char {
@@ -454,56 +437,65 @@ em {
 }
 
 .wm-char__in {
-  display: block;
+  display: inline-block;
   line-height: 1.16em;
-  transition: transform 0.32s var(--ease), opacity 0.22s ease;
-  transition-delay: calc(var(--i, 0) * 16ms + 40ms);
-}
-
-.wm-gap {
-  flex: none;
-  width: 0.42em;
+  white-space: nowrap;
+  transition: color 0.35s ease, transform 0.34s var(--ease), opacity 0.2s ease;
 }
 
 .wm-char--accent .wm-char__in {
   color: var(--accent);
 }
 
-.wm-char--dim .wm-char__in {
-  color: var(--muted);
+/* The K and ISS letters stay visible and fade a little on hover. */
+.wm-char--shell .wm-char__in {
+  color: var(--ink);
 }
 
-.wordmark__layer--name .wm-char__in {
+/* Letters STVAN / OBERT are collapsed until hover. */
+.wm-char--enter {
+  width: 0;
+  transition: width 0.34s var(--ease);
+}
+
+.wm-char--enter .wm-char__in {
   opacity: 0;
-  transform: translateY(125%);
-  transition-duration: 0.26s, 0.16s;
-  transition-delay: 0ms;
+  transform: translateY(120%);
+}
+
+.wm-gap--enter {
+  flex: none;
+  width: 0;
+  height: 1.16em;
+  transition: width 0.3s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
-  .wordmark.is-enhanced:hover,
-  .wordmark.is-enhanced:focus-visible {
-    width: var(--wm-open-w, 13.7em);
-    transition: width 0.5s var(--ease) 0.02s;
+  .wordmark.is-enhanced:hover .wm-char--shell .wm-char__in,
+  .wordmark.is-enhanced:focus-visible .wm-char--shell .wm-char__in {
+    color: var(--muted);
   }
 
-  .wordmark.is-enhanced:hover .wordmark__layer--brand .wm-char__in,
-  .wordmark.is-enhanced:focus-visible .wordmark__layer--brand .wm-char__in {
-    opacity: 0;
-    transform: translateY(-125%);
-    transition-duration: 0.24s, 0.16s;
-    transition-delay: calc(var(--i, 0) * 14ms);
+  .wordmark.is-enhanced:hover .wm-char--enter,
+  .wordmark.is-enhanced:focus-visible .wm-char--enter {
+    width: var(--wm-w, 0.6em);
+    transition-delay: calc(var(--i, 0) * 24ms);
   }
 
-  .wordmark.is-enhanced:hover .wordmark__layer--name .wm-char__in,
-  .wordmark.is-enhanced:focus-visible .wordmark__layer--name .wm-char__in {
+  .wordmark.is-enhanced:hover .wm-char--enter .wm-char__in,
+  .wordmark.is-enhanced:focus-visible .wm-char--enter .wm-char__in {
     opacity: 1;
     transform: translateY(0);
-    transition-duration: 0.42s, 0.26s;
-    transition-delay: calc(var(--i, 0) * 15ms + 90ms);
+    transition-delay: calc(var(--i, 0) * 24ms + 30ms);
   }
 
-  /* The wordmark now spells the full name, so fade the footer's duplicate. */
+  .wordmark.is-enhanced:hover .wm-gap--enter,
+  .wordmark.is-enhanced:focus-visible .wm-gap--enter {
+    width: var(--wm-gap, 0.38em);
+    transition-delay: calc(var(--i, 0) * 24ms);
+  }
+
+  /* The footer already has an "Istvan Kiss" sign-off; fade it while open. */
   .site-footer__brand:has(.wordmark.is-enhanced:hover) > span,
   .site-footer__brand:has(.wordmark.is-enhanced:focus-visible) > span {
     opacity: 0;
@@ -1944,7 +1936,7 @@ em {
     transform: none !important;
   }
 
-  .wordmark.is-enhanced .wm-char__in {
+  .wordmark.is-enhanced * {
     transition-delay: 0ms !important;
   }
 }
