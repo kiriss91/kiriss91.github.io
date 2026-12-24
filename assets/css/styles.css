@@ -417,7 +417,7 @@ em {
 }
 
 .wordmark__ir {
-  color: var(--accent);
+  color: inherit;
 }
 
 /* Enhanced by main.js: K, I, R and ISS stay in place; STVAN and OBERT
@@ -444,7 +444,7 @@ em {
 }
 
 .wm-char--accent .wm-char__in {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 /* The KISS letters (K, I, S, S) stay in place and fade softly on hover. */
@@ -472,6 +472,12 @@ em {
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  /* KIRISS is one colour at rest; only the hover reveal turns the names cobalt. */
+  .wordmark.is-enhanced:hover .wm-char--accent .wm-char__in,
+  .wordmark.is-enhanced:focus-visible .wm-char--accent .wm-char__in {
+    color: var(--accent);
+  }
+
   .wordmark.is-enhanced:hover .wm-char--shell .wm-char__in,
   .wordmark.is-enhanced:focus-visible .wm-char--shell .wm-char__in {
     opacity: 0.48;
