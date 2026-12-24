@@ -36,7 +36,7 @@
   --line-soft: rgba(23, 22, 19, 0.08);
   --line-strong: rgba(23, 22, 19, 0.3);
   --status: #4f7f60;
-  --accent: #a64b26; /* the "IR" in the KIRISS wordmark — István Róbert */
+  --accent: #2451f5; /* electric cobalt — the "IR" in the KIRISS wordmark (István Róbert) */
 
   /* Type */
   --sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -440,16 +440,17 @@ em {
   display: inline-block;
   line-height: 1.16em;
   white-space: nowrap;
-  transition: color 0.35s ease, transform 0.34s var(--ease), opacity 0.2s ease;
+  transition: color 0.35s ease, transform 0.34s var(--ease), opacity 0.3s ease;
 }
 
 .wm-char--accent .wm-char__in {
   color: var(--accent);
 }
 
-/* The K and ISS letters stay visible and fade a little on hover. */
+/* The KISS letters (K, I, S, S) stay in place and fade softly on hover. */
 .wm-char--shell .wm-char__in {
   color: var(--ink);
+  opacity: 1;
 }
 
 /* Letters STVAN / OBERT are collapsed until hover. */
@@ -473,7 +474,7 @@ em {
 @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .wordmark.is-enhanced:hover .wm-char--shell .wm-char__in,
   .wordmark.is-enhanced:focus-visible .wm-char--shell .wm-char__in {
-    color: var(--muted);
+    opacity: 0.48;
   }
 
   .wordmark.is-enhanced:hover .wm-char--enter,
