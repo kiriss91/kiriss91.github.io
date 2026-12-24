@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work — KIRISS | Motion Design by Istvan Kiss</title>
-  <meta name="description" content="Selected motion design work by Istvan Kiss (KIRISS): product videos and UI animation, explainer videos, educational content, training and presentations.">
+  <title>Work — UI, SaaS, Explainer &amp; Lottie Animation | KIRISS</title>
+  <meta name="description" content="Selected motion design work by Istvan Kiss (KIRISS): UI, SaaS and launch videos, explainer and training videos for medical, IT, blockchain and HR teams, plus live Lottie web animations with embed code.">
   <meta name="author" content="Istvan Kiss">
   <meta name="theme-color" content="#f5f3ee">
   <meta name="color-scheme" content="light">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KIRISS">
   <meta property="og:title" content="Work — KIRISS | Motion Design by Istvan Kiss">
-  <meta property="og:description" content="Product videos and UI animation, explainer videos, educational content, training and presentations.">
+  <meta property="og:description" content="UI, SaaS and launch videos, explainer and training videos, and live Lottie web animation by Istvan Kiss (KIRISS).">
   <meta property="og:url" content="https://kiriss91.github.io/work/">
   <meta property="og:image" content="https://kiriss91.github.io/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="KIRISS — Istvan Kiss, motion designer.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Work — KIRISS | Motion Design by Istvan Kiss">
-  <meta name="twitter:description" content="Product videos and UI animation, explainer videos, educational content, training and presentations.">
+  <meta name="twitter:description" content="UI, SaaS and launch videos, explainer and training videos, and live Lottie web animation by Istvan Kiss (KIRISS).">
   <meta name="twitter:image" content="https://kiriss91.github.io/assets/img/og-image.png">
 
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -62,26 +62,23 @@
         <div class="page-head__grid">
           <h1 class="page-head__title" id="work-title" data-reveal>Selected <em>work.</em></h1>
           <p class="page-head__lead" data-reveal style="--reveal-delay: 80ms">
-            Product videos, explainers, educational content and training &mdash; made to turn complex ideas into clear, engaging motion.
+            UI, SaaS and launch videos for studios, plain-language explainers and training for HR, medical and IT teams, and Lottie animation you can preview and embed right here.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="work-index" aria-label="Project gallery">
+    <section class="work-index" aria-label="Work by area">
       <div class="container">
-        <div class="work-toolbar">
-          <div class="filters" data-filters role="group" aria-label="Filter projects by category"></div>
-          <p class="work-count" data-work-count aria-live="polite"></p>
-        </div>
-
-        <div class="work-grid" data-work-grid></div>
-
         <noscript>
           <p class="noscript-note">
-            This gallery needs JavaScript to filter and display projects. You can also email <a href="mailto:hello@kiriss.com">hello@kiriss.com</a> for the full portfolio.
+            This page needs JavaScript to show the project sections. You can also email <a href="mailto:hello@kiriss.com">hello@kiriss.com</a> for the full portfolio.
           </p>
         </noscript>
+
+        <nav class="work-nav" data-work-nav aria-label="Jump to a work area"></nav>
+
+        <div data-work-sections></div>
       </div>
     </section>
 
@@ -119,6 +116,7 @@
 
   <script src="../assets/js/config.js" defer></script>
   <script src="../assets/js/projects.js" defer></script>
+  <script src="../assets/js/vendor/lottie_svg.min.js" defer></script>
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
